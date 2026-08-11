@@ -3,7 +3,48 @@ import { motion, useScroll, useTransform, useSpring, AnimatePresence } from 'fra
 import { FaGithub, FaLinkedin, FaEnvelope, FaPhone, FaChevronDown, FaFileDownload, FaHome, FaTools, FaCode, FaTimes, FaBriefcase, FaPalette, FaFilePdf, FaGraduationCap, FaLaptopCode, FaMobileAlt, FaTrophy, FaRobot, FaDatabase, FaBars } from 'react-icons/fa';
 import './index.css';
 
-const API_BASE = 'http://localhost:8000/api';
+const PROFILE_DATA = {
+  name: "Boobalan Kannan",
+  title: "AI Engineer",
+  summary: "AI Engineer with hands-on experience in Generative AI, RAG pipelines, and MCP integrations using LangChain and FastAPI. Proficient in engineering computer vision models, fine-tuning deep learning architectures, and building asynchronous backends. Passionate about deploying production-grade AI solutions to solve complex problems.",
+  email: "kboobaan2005@gmail.com",
+  phone: "6379827940"
+};
+
+const SKILLS_DATA = [
+  {"category": "Programming Languages", "items": ["Python", "SQL"]},
+  {"category": "AI & Machine Learning", "items": ["ML & DL", "Computer Vision", "RAG", "MCP"]},
+  {"category": "Libraries & Frameworks", "items": ["NumPy", "Pandas", "TensorFlow", "Keras", "LangChain", "LangGraph"]},
+  {"category": "Databases & Backend", "items": ["MySQL", "PostgreSQL", "FastAPI", "Celery"]}
+];
+
+const PROJECTS_DATA = [
+  {
+      "title": "Interactive Bible Project",
+      "tech": "FastAPI, Celery, PostgreSQL",
+      "description": "API development, database integration, and AI-powered features including video, quiz, report, image, and audio generation. Implemented asynchronous background processing with Celery."
+  },
+  {
+      "title": "Arabic Handwritten OCR",
+      "tech": "Python, TensorFlow, Keras, CNN",
+      "description": "Developed a deep learning-based OCR system utilizing CNN and Transformer models to recognize Arabic handwritten text from scanned document images."
+  },
+  {
+      "title": "Stroke Lesion Segmentation",
+      "tech": "Python, TensorFlow, Keras, U-Net, CNN",
+      "description": "Trained U-Net and CNN architectures to detect and segment stroke lesions from brain MRI scan images with high precision."
+  },
+  {
+      "title": "Weather Application using MCP",
+      "tech": "Python, MCP, OpenWeather API, FastAPI",
+      "description": "Engineered a real-time weather application leveraging Model Context Protocol (MCP) and OpenWeather API to retrieve city-wide meteorological data."
+  },
+  {
+      "title": "Oman AI Trip Planner Chatbot",
+      "tech": "Python, LLM, FastAPI, REST APIs",
+      "description": "Built an LLM-powered trip planning assistant for Oman that integrates travel, weather, hotel, and restaurant APIs for personalized itineraries."
+  }
+];
 
 // Floating Particles Component
 const Particles = () => {
@@ -38,17 +79,14 @@ const Particles = () => {
 };
 
 function App() {
-  const [profile, setProfile] = useState(null);
-  const [skills, setSkills] = useState([]);
-  const [projects, setProjects] = useState([]);
+  const [profile, setProfile] = useState(PROFILE_DATA);
+  const [skills, setSkills] = useState(SKILLS_DATA);
+  const [projects, setProjects] = useState(PROJECTS_DATA);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [showResume, setShowResume] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    fetch(`${API_BASE}/profile`).then(res => res.json()).then(setProfile);
-    fetch(`${API_BASE}/skills`).then(res => res.json()).then(setSkills);
-    fetch(`${API_BASE}/projects`).then(res => res.json()).then(setProjects);
 
     const handleMouseMove = (e) => {
       setMousePosition({
