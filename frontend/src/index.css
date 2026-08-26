@@ -36,13 +36,26 @@ a {
   position: fixed;
   top: 0;
   left: 0;
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, rgba(0,240,255,0.05) 0%, rgba(0,0,0,0) 70%);
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(0,240,255,0.08) 0%, rgba(0,0,0,0) 60%);
   border-radius: 50%;
   pointer-events: none;
   z-index: 9999;
   mix-blend-mode: screen;
+}
+
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  background: var(--accent-primary);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  box-shadow: 0 0 10px var(--accent-primary);
 }
 
 .app {
@@ -131,6 +144,10 @@ a {
   display: none;
 }
 
+.nav-logo, .nav-links button, .mobile-nav-dropdown button {
+  text-transform: uppercase;
+}
+
 /* Glassmorphism utility */
 .glass-panel {
   background: var(--bg-panel);
@@ -183,7 +200,18 @@ a {
   align-items: center;
   position: relative;
   overflow: hidden;
-  padding-top: 100px;
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  margin-left: -15px; /* Half of 30px size to center exactly if transform is overridden by framer */
+  color: var(--accent-primary);
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .hero-background {
@@ -272,6 +300,8 @@ a {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   text-shadow: 0 0 30px rgba(255,255,255,0.1);
+  line-height: 1.1;
+  margin-bottom: 1rem;
 }
 
 .hero-text h2 {
@@ -546,7 +576,7 @@ button {
 
 .about-btn {
   padding: 0.8rem 2rem;
-  border-radius: 5px;
+  border-radius: 30px;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
@@ -572,6 +602,31 @@ button {
 }
 
 .btn-outline-cyan:hover {
+  background: rgba(0, 240, 255, 0.1);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+}
+
+.cert-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.cert-btn {
+  flex: 1;
+  padding: 0.6rem 1.2rem;
+  border: 1px solid var(--accent-primary);
+  border-radius: 30px;
+  color: var(--accent-primary);
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: inline-block;
+  text-align: center;
+  background: transparent;
+  font-size: 0.95rem;
+}
+
+.cert-btn:hover {
   background: rgba(0, 240, 255, 0.1);
   box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
 }
@@ -948,14 +1003,14 @@ footer {
 
 .theme-title {
   text-align: center;
-  
   font-size: 3rem;
   font-weight: 800;
   margin-bottom: 1rem;
   position: relative;
-  display: inline-block;
-  left: 50%;
-  transform: translateX(-50%);
+  display: block;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .theme-subtitle {
@@ -1092,7 +1147,7 @@ footer {
 }
 
 .cert-category {
-  color: var(--accent-secondary);
+  color: var(--accent-primary);
   font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 2px;
@@ -1163,20 +1218,52 @@ footer {
   margin-top: 1rem;
 }
 
-/* Fix sidebar placement */
-.floating-sidebar {
-  z-index: 5000 !important;
+.mobile-header {
+  display: none;
 }
 
 @media (max-width: 968px) {
+  .mobile-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 2rem;
+  }
+  
+  .desktop-only {
+    display: none !important;
+  }
+
   .hero-content {
-    flex-direction: column-reverse;
+    flex-direction: column;
     text-align: center;
-    padding-top: 4rem;
+    padding-top: 2rem;
+    gap: 1.5rem;
+  }
+  
+  .mobile-header {
+    order: 2;
+  }
+  
+  .hero-image-container {
+    order: 1;
+  }
+  
+  .hero-text {
+    order: 3;
   }
   
   .contact-content {
     flex-direction: column;
+  }
+
+  .top-navbar {
+    justify-content: center;
+    padding: 1rem 1rem;
+  }
+  
+  .nav-logo {
+    transform: translateX(-15px);
   }
 
   .nav-links {
@@ -1185,6 +1272,8 @@ footer {
   
   .mobile-menu-icon {
     display: block; /* Show hamburger on mobile */
+    position: absolute;
+    right: 1.5rem;
   }
   
   .mobile-nav-dropdown {
@@ -1213,6 +1302,16 @@ footer {
 
   .hero {
     padding-left: 0;
+    flex-direction: column;
+    justify-content: center;
+    height: auto;
+    padding-bottom: 2rem;
+    padding-top: 6rem;
+  }
+  
+  .scroll-indicator {
+    position: static;
+    margin-top: 2rem;
   }
   
   .hero-buttons {
@@ -1220,19 +1319,23 @@ footer {
   }
 
   .grand-title {
-    font-size: 2.5rem;
+    font-size: 2rem;
   }
   
   .grand-subtitle {
-    font-size: 1.2rem;
+    font-size: 1.1rem;
   }
   
   .about-greeting {
-    font-size: 1.8rem;
+    font-size: 1.5rem;
   }
   
   .stat-number {
-    font-size: 2.5rem;
+    font-size: 2rem;
+  }
+  
+  .theme-title, .section-title {
+    font-size: 2rem;
   }
 
   .grand-wrapper {
@@ -1276,5 +1379,16 @@ footer {
   .icon-btn.grand-btn {
     width: 45px;
     height: 45px;
+  }
+
+  .theme-btn-container {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 0 1rem;
+  }
+
+  .btn-solid-theme, .btn-outline-theme {
+    width: 100%;
+    justify-content: center;
   }
 }
